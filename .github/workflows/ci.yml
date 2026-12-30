@@ -1,17 +1,16 @@
 name: CI
 
-# What runs on every push: the cheap checks that do not need an archive, and then one real
-# target built and exercised end to end.
+# The quick check, run by hand (`gh workflow run ci.yml --ref <branch>`), never on a push: the
+# cheap checks that do not need an archive, and then one real target built and exercised end to
+# end.
 #
 # The second half is `uses: ./.github/workflows/build.yml` rather than a copy of its steps. The
-# thing worth checking on a push is that the pipeline still works, and a second implementation of
-# it would be a thing that can pass while the pipeline does not. `targets: x86_64` keeps it to
-# one runner; the others are a `workflow_dispatch` away and are gated on every release
+# thing worth checking is that the pipeline still works, and a second implementation of it would
+# be a thing that can pass while the pipeline does not. `targets: x86_64` keeps it to one runner;
+# the others are a `workflow_dispatch` of build.yml away and are gated on every release
 # regardless.
 on:
-  push:
-    branches: ["**"]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

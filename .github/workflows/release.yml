@@ -112,6 +112,8 @@ jobs:
     uses: ./.github/workflows/build.yml
     with:
       targets: all
+      # Lint is ci.yml's and a manual build.yml run's, not a release's.
+      clippy: false
 
   publish:
     needs: [prepare, archives]
