@@ -22,12 +22,20 @@ on:
         type: choice
         default: all
         options: [all, windows, x86_64, arm64]
+      clippy:
+        description: "also run clippy on each target"
+        type: boolean
+        default: true
   workflow_call:
     inputs:
       targets:
         description: "which targets to build and test"
         type: string
         default: all
+      clippy:
+        description: "also run clippy on each target; a release does not"
+        type: boolean
+        default: true
 
 # Read-only. The token that can create a release belongs to the job that creates one, and that
 # job is in the other file.
@@ -151,6 +159,7 @@ jobs:
       # Here rather than in ci.yml's cheap-checks job, because every crate in this workspace
       # links the archive and clippy cannot run until one exists.
       - name: clippy
+        if: inputs.clippy
         run: cargo clippy --offline --release --all-targets -- -D warnings
 
       # The end-to-end leg: a release binary that is a *consumer* of the crate, encoding and
